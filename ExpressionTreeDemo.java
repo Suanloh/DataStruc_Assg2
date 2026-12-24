@@ -9,7 +9,7 @@ public class ExpressionTreeDemo{
         System.out.println("\nThe postfix input is 3 4 + x 2 - *, \nwith x = 5.0.\n");
         System.out.println("Original infix: "+ tree1.infixTraversal());
         System.out.println("Prefix: "+tree1.prefixTraversal());
-        System.out.println("Postfix is (same with input): "+ tree1.postfixTraversal());
+        System.out.println("Postfix (same with input): "+ tree1.postfixTraversal());
 
         double result1= tree1.evaluate(varName1, varValue1);
         System.out.println("Final result: "+result1);
@@ -31,7 +31,7 @@ public class ExpressionTreeDemo{
         System.out.println("\nThe postfix input is -3 4 + test1 test2 - *, \nwith test1 = 5.0 \t test2 = 2\n");
         System.out.println("Original infix: "+ tree2.infixTraversal());
         System.out.println("Prefix: "+tree2.prefixTraversal());
-        System.out.println("Postfix is (same with input): "+ tree2.postfixTraversal());
+        System.out.println("Postfix (same with input): "+ tree2.postfixTraversal());
 
         double result2= tree2.evaluate(varName2, varValue2);
         System.out.println("Final result: "+result2);
@@ -47,7 +47,7 @@ public class ExpressionTreeDemo{
         System.out.println("Checking equivalent numeric formatting");
         String []invalidInput={"", 
             "3 4 5 +" , "3 4 ^", "3 0 /" //no wrong input, exponential, division with 0
-            ,"3 +", };      // put this at last cuz will broke the invalid test loop
+            ,"3 +", "2 q +"};//missing variable value, invalid variable name
         
         for (String badinput: invalidInput){
             try {

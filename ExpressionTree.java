@@ -39,6 +39,11 @@ public class ExpressionTree {
 
         for (String t : token) {
             if (isOperator(t)) { //if the node/token is operator, pop the right and left child from stack
+
+                if (stack.size() < 2) {
+                    throw new IllegalArgumentException("Invalid postfix expression: not enough operands for operator '" + t + "'.");
+                }
+
                 Node right = stack.pop();
                 Node left = stack.pop();
 
@@ -59,7 +64,8 @@ public class ExpressionTree {
         }
 
         if (stack.size() != 1) {
-            throw new IllegalArgumentException("Invalid postfix expression" + stack.size() +"operand remain");
+            throw new IllegalArgumentException("Invalid postfix expression " + stack.size() +
+            " operand remain. Expected exactly one final operand (the root of the expression tree).");
         }
         return stack.pop();
     }
